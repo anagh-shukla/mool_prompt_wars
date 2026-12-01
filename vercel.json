@@ -9,11 +9,6 @@
     "web": {
       "root": "apps/web",
       "framework": "nextjs"
-    },
-    "pipeline": {
-      "root": "pipeline",
-      "runtime": "python",
-      "entrypoint": "main.py"
     }
   },
   "rewrites": [
