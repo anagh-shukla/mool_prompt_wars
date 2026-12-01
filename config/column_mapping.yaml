@@ -1,0 +1,35 @@
+# Column mapping from CM Helpline 181 CSV/Parquet exports to canonical MOOL schema.
+version: 1
+columns:
+  complaint_id: complaint_id
+  created_at: created_at
+  closed_at: closed_at
+  sla_due_at: sla_due_at
+  department: department
+  category: category
+  subcategory: subcategory
+  district: district
+  block: block
+  village: village
+  complainant_phone_or_id: complainant_id
+  description_text: description
+  closure_remark: closure_remark
+  status: status
+  reopen_count: reopen_count
+  channel: channel
+
+required_columns:
+  - complaint_id
+  - created_at
+  - department
+  - district
+  - description_text
+  - status
+
+status_mapping:
+  open: open
+  pending: open
+  in_progress: open
+  closed: closed
+  resolved: closed
+  reopened: reopened

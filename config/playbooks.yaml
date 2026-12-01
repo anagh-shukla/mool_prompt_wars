@@ -1,0 +1,51 @@
+# Preventive intervention playbooks mapped to root causes.
+version: 1
+playbooks:
+  asset_infrastructure_failure:
+    action_en: "Dispatch preventive maintenance team to inspect and replace worn components on the recurring asset rather than temporary patching."
+    action_hi: "अस्थायी मरम्मत के बजाय बार-बार खराब हो रही संपत्ति के पुर्जों की पूर्ण जांच और बदलने हेतु रखरखाव दल भेजें।"
+    owner_role: "Block Engineering Officer (PHE / PRD)"
+    expected_indicator: "30-day repeat-after-closure rate on asset drops below 10%"
+    review_days: 21
+
+  supply_stock_gap:
+    action_en: "Reconcile PoS stock balance with godown dispatch and trigger buffer replenishment for affected fair price shops."
+    action_hi: "पीओएस स्टॉक और गोदाम प्रेषण का मिलान करें तथा प्रभावित राशन दुकानों के लिए बफर स्टॉक जारी करें।"
+    owner_role: "District Supply Officer"
+    expected_indicator: "Weekly supply-gap complaints in affected block fall by >=30%"
+    review_days: 14
+
+  process_sla_delay:
+    action_en: "Clear aged verification backlog via a 7-day block camp and simplify single-window document checks."
+    action_hi: "7-दिवसीय ब्लॉक शिविर के माध्यम से लंबित सत्यापन मामलों का निपटारा करें और दस्तावेज़ जांच को सरल बनाएं।"
+    owner_role: "Block Development Officer / Nodal Officer"
+    expected_indicator: "SLA breach rate drops below 15% within 30 days"
+    review_days: 30
+
+  closure_without_resolution:
+    action_en: "Mandate citizen callback confirmation and geo-tagged resolution proof before closing repeat-prone categories."
+    action_hi: "बार-बार आने वाली श्रेणियों में शिकायत बंद करने से पहले नागरिक कॉल सत्यापन और जियो-टैग प्रमाण अनिवार्य करें।"
+    owner_role: "Departmental Quality Nodal Officer"
+    expected_indicator: "30-day repeat-after-closure rate and generic closure rate fall by >=40%"
+    review_days: 21
+
+  eligibility_information_gap:
+    action_en: "Publish simple Hindi checklist of required documents at Panchayat Bhawan and run SMS/IVR clarification."
+    action_hi: "पंचायत भवन में आवश्यक दस्तावेजों की सरल हिंदी सूची प्रदर्शित करें और एसएमएस/आईवीआर द्वारा जानकारी दें।"
+    owner_role: "Janpad Panchayat Coordinator"
+    expected_indicator: "Repeat inquiries on eligibility criteria drop by >=25%"
+    review_days: 30
+
+  systemic_portal_issue:
+    action_en: "Escalate multi-district outage to State IT / NIC team with affected timestamp window and enable offline fallback."
+    action_hi: "प्रभावित समय-सीमा के साथ राज्य आईटी/एनआईसी टीम को तकनीकी समस्या की सूचना दें और ऑफलाइन विकल्प सक्रिय करें।"
+    owner_role: "State IT Nodal Officer"
+    expected_indicator: "Cross-district portal complaints return to baseline within 7 days"
+    review_days: 7
+
+  routing_jurisdiction_error:
+    action_en: "Audit LGD village-to-department mapping table and add auto-routing guardrails at helpline intake."
+    action_hi: "ग्राम-से-विभाग एलजीडी मैपिंग तालिका की समीक्षा करें और हेल्पलाइन पंजीकरण स्तर पर सही रूटिंग नियम जोड़ें।"
+    owner_role: "Helpline Intake Supervisor"
+    expected_indicator: "Misrouted reopen rate drops below 5%"
+    review_days: 14

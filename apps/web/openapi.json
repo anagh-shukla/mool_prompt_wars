@@ -1,0 +1,1998 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MOOL (\u092e\u0942\u0932) API",
+    "description": "Grievance root-cause analytics API for CM Helpline 181.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health Check",
+        "description": "Return service liveness status.",
+        "operationId": "health_check_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Check V1 Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "description": "Authenticate user and set httpOnly session + CSRF cookies.",
+        "operationId": "login_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserInfoResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Logout",
+        "description": "Clear session and CSRF cookies.",
+        "operationId": "logout_v1_auth_logout_post",
+        "parameters": [
+          {
+            "name": "x-csrf-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Csrf-Token"
+            }
+          },
+          {
+            "name": "mool_csrf",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Csrf"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Logout V1 Auth Logout Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Me",
+        "description": "Return current authenticated user profile.",
+        "operationId": "me_v1_auth_me_get",
+        "parameters": [
+          {
+            "name": "mool_csrf",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Csrf"
+            }
+          },
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserInfoResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ingest": {
+      "post": {
+        "tags": [
+          "ingest"
+        ],
+        "summary": "Trigger Ingest",
+        "description": "Trigger an admin-only batch ingest.",
+        "operationId": "trigger_ingest_v1_ingest_post",
+        "parameters": [
+          {
+            "name": "x-csrf-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Csrf-Token"
+            }
+          },
+          {
+            "name": "mool_csrf",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Csrf"
+            }
+          },
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/issues": {
+      "get": {
+        "tags": [
+          "issues"
+        ],
+        "summary": "List Issues",
+        "description": "List department-scoped, k>=5 suppressed recurring issues.",
+        "operationId": "list_issues_v1_issues_get",
+        "parameters": [
+          {
+            "name": "department",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Department"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "District"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssuesListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/issues/{cluster_id}": {
+      "get": {
+        "tags": [
+          "issues"
+        ],
+        "summary": "Get Issue",
+        "description": "Get detailed evidence, hypotheses, and counter-evidence for an issue.",
+        "operationId": "get_issue_v1_issues__cluster_id__get",
+        "parameters": [
+          {
+            "name": "cluster_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cluster Id"
+            }
+          },
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/issues/{cluster_id}/feedback": {
+      "post": {
+        "tags": [
+          "issues"
+        ],
+        "summary": "Submit Feedback",
+        "description": "Accept, reject, or edit a draft root-cause suggestion.",
+        "operationId": "submit_feedback_v1_issues__cluster_id__feedback_post",
+        "parameters": [
+          {
+            "name": "cluster_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cluster Id"
+            }
+          },
+          {
+            "name": "x-csrf-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Csrf-Token"
+            }
+          },
+          {
+            "name": "mool_csrf",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Csrf"
+            }
+          },
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/alerts": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "List Alerts",
+        "description": "List k>=5 suppressed emerging spike alerts.",
+        "operationId": "list_alerts_v1_alerts_get",
+        "parameters": [
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlertItem"
+                  },
+                  "title": "Response List Alerts V1 Alerts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/interventions": {
+      "get": {
+        "tags": [
+          "interventions"
+        ],
+        "summary": "List Interventions",
+        "description": "List department-scoped preventive interventions.",
+        "operationId": "list_interventions_v1_interventions_get",
+        "parameters": [
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InterventionItem"
+                  },
+                  "title": "Response List Interventions V1 Interventions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "interventions"
+        ],
+        "summary": "Create Intervention",
+        "description": "Start a preventive intervention for an issue.",
+        "operationId": "create_intervention_v1_interventions_post",
+        "parameters": [
+          {
+            "name": "x-csrf-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Csrf-Token"
+            }
+          },
+          {
+            "name": "mool_csrf",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Csrf"
+            }
+          },
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterventionCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterventionItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/interventions/{intervention_id}/impact": {
+      "get": {
+        "tags": [
+          "interventions"
+        ],
+        "summary": "Get Intervention Impact",
+        "description": "Get before/after diff-in-diff impact analysis for an intervention.",
+        "operationId": "get_intervention_impact_v1_interventions__intervention_id__impact_get",
+        "parameters": [
+          {
+            "name": "intervention_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Intervention Id"
+            }
+          },
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterventionImpactResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/metrics/eval": {
+      "get": {
+        "tags": [
+          "metrics"
+        ],
+        "summary": "Get Eval Metrics",
+        "description": "Return latest evaluation harness summary.",
+        "operationId": "get_eval_metrics_v1_metrics_eval_get",
+        "parameters": [
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Eval Metrics V1 Metrics Eval Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audit": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "List Audit Log",
+        "description": "Return append-only hash-chained audit log (admin only).",
+        "operationId": "list_audit_log_v1_audit_get",
+        "parameters": [
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditLogItem"
+                  },
+                  "title": "Response List Audit Log V1 Audit Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/overview": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Overview",
+        "description": "Return data-quality report, model versions, and redaction stats (admin only).",
+        "operationId": "admin_overview_v1_admin_overview_get",
+        "parameters": [
+          {
+            "name": "mool_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mool Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Admin Overview V1 Admin Overview Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AlertItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "cluster_id": {
+            "type": "string",
+            "title": "Cluster Id"
+          },
+          "department": {
+            "type": "string",
+            "title": "Department"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "baseline_rate": {
+            "type": "number",
+            "title": "Baseline Rate"
+          },
+          "complaint_count": {
+            "type": "integer",
+            "minimum": 5.0,
+            "title": "Complaint Count"
+          },
+          "p_value": {
+            "type": "number",
+            "title": "P Value"
+          },
+          "ewma_score": {
+            "type": "number",
+            "title": "Ewma Score"
+          },
+          "cusum_score": {
+            "type": "number",
+            "title": "Cusum Score"
+          },
+          "ttd_weeks": {
+            "type": "number",
+            "title": "Ttd Weeks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "cluster_id",
+          "department",
+          "district",
+          "unit",
+          "baseline_rate",
+          "complaint_count",
+          "p_value",
+          "ewma_score",
+          "cusum_score",
+          "ttd_weeks"
+        ],
+        "title": "AlertItem",
+        "description": "Statistical spike alert (k >= 5 guaranteed)."
+      },
+      "AuditLogItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "seq_num": {
+            "type": "integer",
+            "title": "Seq Num"
+          },
+          "prev_hash": {
+            "type": "string",
+            "title": "Prev Hash"
+          },
+          "entry_hash": {
+            "type": "string",
+            "title": "Entry Hash"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "input_hash": {
+            "type": "string",
+            "title": "Input Hash"
+          },
+          "actor_id": {
+            "type": "string",
+            "title": "Actor Id"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "payload_json": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload Json"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "seq_num",
+          "prev_hash",
+          "entry_hash",
+          "model_version",
+          "input_hash",
+          "actor_id",
+          "action",
+          "payload_json",
+          "created_at"
+        ],
+        "title": "AuditLogItem",
+        "description": "Append-only hash-chained audit entry (admin only)."
+      },
+      "EvidenceSignal": {
+        "properties": {
+          "signal": {
+            "type": "string",
+            "title": "Signal"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "weight": {
+            "type": "number",
+            "title": "Weight"
+          }
+        },
+        "type": "object",
+        "required": [
+          "signal",
+          "value",
+          "weight"
+        ],
+        "title": "EvidenceSignal",
+        "description": "Single transparent evidence metric."
+      },
+      "FeedbackRequest": {
+        "properties": {
+          "hypothesis_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 3,
+            "title": "Hypothesis Id"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "accept",
+              "reject",
+              "edit"
+            ],
+            "title": "Decision"
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Code"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hypothesis_id",
+          "decision"
+        ],
+        "title": "FeedbackRequest",
+        "description": "Officer review decision on a draft suggestion."
+      },
+      "FeedbackResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "hypothesis_id": {
+            "type": "string",
+            "title": "Hypothesis Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "rejected",
+              "edited"
+            ],
+            "title": "Status"
+          },
+          "audit_entry_hash": {
+            "type": "string",
+            "title": "Audit Entry Hash"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "hypothesis_id",
+          "status",
+          "audit_entry_hash"
+        ],
+        "title": "FeedbackResponse",
+        "description": "Result of recording officer feedback."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HypothesisDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "root_cause_key": {
+            "type": "string",
+            "title": "Root Cause Key"
+          },
+          "label_en": {
+            "type": "string",
+            "title": "Label En"
+          },
+          "label_hi": {
+            "type": "string",
+            "title": "Label Hi"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceSignal"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "counter_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Counter Evidence"
+          },
+          "confirm_data": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Confirm Data"
+          },
+          "recommended_action_en": {
+            "type": "string",
+            "title": "Recommended Action En"
+          },
+          "recommended_action_hi": {
+            "type": "string",
+            "title": "Recommended Action Hi"
+          },
+          "owner_role": {
+            "type": "string",
+            "title": "Owner Role"
+          },
+          "expected_indicator": {
+            "type": "string",
+            "title": "Expected Indicator"
+          },
+          "review_days": {
+            "type": "integer",
+            "title": "Review Days"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "accepted",
+              "rejected",
+              "edited"
+            ],
+            "title": "Status"
+          },
+          "edited_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edited Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "root_cause_key",
+          "label_en",
+          "label_hi",
+          "score",
+          "evidence",
+          "counter_evidence",
+          "confirm_data",
+          "recommended_action_en",
+          "recommended_action_hi",
+          "owner_role",
+          "expected_indicator",
+          "review_days",
+          "status"
+        ],
+        "title": "HypothesisDetail",
+        "description": "Ranked root-cause suggestion with counter-evidence and playbook."
+      },
+      "ImpactPoint": {
+        "properties": {
+          "week": {
+            "type": "string",
+            "title": "Week"
+          },
+          "treated_count": {
+            "type": "integer",
+            "title": "Treated Count"
+          },
+          "control_count": {
+            "type": "integer",
+            "title": "Control Count"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "before",
+              "after"
+            ],
+            "title": "Period"
+          }
+        },
+        "type": "object",
+        "required": [
+          "week",
+          "treated_count",
+          "control_count",
+          "period"
+        ],
+        "title": "ImpactPoint",
+        "description": "Weekly before/after point for intervention impact chart & table fallback."
+      },
+      "IngestRequest": {
+        "properties": {
+          "source_path": {
+            "type": "string",
+            "maxLength": 260,
+            "minLength": 1,
+            "title": "Source Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_path"
+        ],
+        "title": "IngestRequest",
+        "description": "Admin-only ingest trigger payload."
+      },
+      "IngestResponse": {
+        "properties": {
+          "batch_id": {
+            "type": "string",
+            "title": "Batch Id"
+          },
+          "total_rows": {
+            "type": "integer",
+            "title": "Total Rows"
+          },
+          "valid_rows": {
+            "type": "integer",
+            "title": "Valid Rows"
+          },
+          "bad_dates_count": {
+            "type": "integer",
+            "title": "Bad Dates Count"
+          },
+          "generic_closure_pct": {
+            "type": "number",
+            "title": "Generic Closure Pct"
+          },
+          "redaction_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Redaction Counts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "batch_id",
+          "total_rows",
+          "valid_rows",
+          "bad_dates_count",
+          "generic_closure_pct",
+          "redaction_counts"
+        ],
+        "title": "IngestResponse",
+        "description": "Ingest batch summary."
+      },
+      "InterventionCreateRequest": {
+        "properties": {
+          "hypothesis_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 3,
+            "title": "Hypothesis Id"
+          },
+          "action_title": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 5,
+            "title": "Action Title"
+          },
+          "owner_role": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Owner Role"
+          },
+          "review_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Review Days",
+            "default": 21
+          }
+        },
+        "type": "object",
+        "required": [
+          "hypothesis_id",
+          "action_title",
+          "owner_role"
+        ],
+        "title": "InterventionCreateRequest",
+        "description": "Create a preventive intervention from an accepted suggestion."
+      },
+      "InterventionImpactResponse": {
+        "properties": {
+          "intervention": {
+            "$ref": "#/components/schemas/InterventionItem"
+          },
+          "impact_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impact Pct"
+          },
+          "ci_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci High"
+          },
+          "is_inconclusive": {
+            "type": "boolean",
+            "title": "Is Inconclusive"
+          },
+          "verdict_en": {
+            "type": "string",
+            "title": "Verdict En"
+          },
+          "verdict_hi": {
+            "type": "string",
+            "title": "Verdict Hi"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/ImpactPoint"
+            },
+            "type": "array",
+            "title": "Series"
+          }
+        },
+        "type": "object",
+        "required": [
+          "intervention",
+          "impact_pct",
+          "ci_low",
+          "ci_high",
+          "is_inconclusive",
+          "verdict_en",
+          "verdict_hi",
+          "series"
+        ],
+        "title": "InterventionImpactResponse",
+        "description": "Before/after diff-in-diff impact analysis with uncertainty."
+      },
+      "InterventionItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "hypothesis_id": {
+            "type": "string",
+            "title": "Hypothesis Id"
+          },
+          "department": {
+            "type": "string",
+            "title": "Department"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "action_title": {
+            "type": "string",
+            "title": "Action Title"
+          },
+          "owner_role": {
+            "type": "string",
+            "title": "Owner Role"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "review_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Review At"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "in_progress",
+              "completed",
+              "paused"
+            ],
+            "title": "Status"
+          },
+          "impact_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impact Pct"
+          },
+          "verdict_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict En"
+          },
+          "verdict_hi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict Hi"
+          },
+          "is_inconclusive": {
+            "type": "boolean",
+            "title": "Is Inconclusive",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "hypothesis_id",
+          "department",
+          "district",
+          "action_title",
+          "owner_role",
+          "started_at",
+          "review_at",
+          "status"
+        ],
+        "title": "InterventionItem",
+        "description": "Intervention row."
+      },
+      "IssueDetailResponse": {
+        "properties": {
+          "cluster_id": {
+            "type": "string",
+            "title": "Cluster Id"
+          },
+          "issue_title_en": {
+            "type": "string",
+            "title": "Issue Title En"
+          },
+          "issue_title_hi": {
+            "type": "string",
+            "title": "Issue Title Hi"
+          },
+          "department": {
+            "type": "string",
+            "title": "Department"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "complaint_count": {
+            "type": "integer",
+            "minimum": 5.0,
+            "title": "Complaint Count"
+          },
+          "repeat_pct": {
+            "type": "number",
+            "title": "Repeat Pct"
+          },
+          "trend_direction": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "flat"
+            ],
+            "title": "Trend Direction"
+          },
+          "summary_en": {
+            "type": "string",
+            "title": "Summary En"
+          },
+          "summary_hi": {
+            "type": "string",
+            "title": "Summary Hi"
+          },
+          "cited_complaint_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cited Complaint Ids"
+          },
+          "hypotheses": {
+            "items": {
+              "$ref": "#/components/schemas/HypothesisDetail"
+            },
+            "type": "array",
+            "title": "Hypotheses"
+          },
+          "is_synthetic": {
+            "type": "boolean",
+            "title": "Is Synthetic"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cluster_id",
+          "issue_title_en",
+          "issue_title_hi",
+          "department",
+          "district",
+          "complaint_count",
+          "repeat_pct",
+          "trend_direction",
+          "summary_en",
+          "summary_hi",
+          "cited_complaint_ids",
+          "hypotheses",
+          "is_synthetic"
+        ],
+        "title": "IssueDetailResponse",
+        "description": "Detailed view for an issue cluster."
+      },
+      "IssueListItem": {
+        "properties": {
+          "cluster_id": {
+            "type": "string",
+            "title": "Cluster Id"
+          },
+          "issue_title_en": {
+            "type": "string",
+            "title": "Issue Title En"
+          },
+          "issue_title_hi": {
+            "type": "string",
+            "title": "Issue Title Hi"
+          },
+          "department": {
+            "type": "string",
+            "title": "Department"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "complaint_count": {
+            "type": "integer",
+            "minimum": 5.0,
+            "title": "Complaint Count"
+          },
+          "repeat_pct": {
+            "type": "number",
+            "title": "Repeat Pct"
+          },
+          "trend_direction": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "flat"
+            ],
+            "title": "Trend Direction"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "accepted",
+              "rejected",
+              "edited",
+              "in_progress"
+            ],
+            "title": "Status"
+          },
+          "urgency_score": {
+            "type": "number",
+            "title": "Urgency Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cluster_id",
+          "issue_title_en",
+          "issue_title_hi",
+          "department",
+          "district",
+          "complaint_count",
+          "repeat_pct",
+          "trend_direction",
+          "status",
+          "urgency_score"
+        ],
+        "title": "IssueListItem",
+        "description": "Row in the Issues table (k >= 5 guaranteed)."
+      },
+      "IssuesListResponse": {
+        "properties": {
+          "kpis": {
+            "$ref": "#/components/schemas/KpiSummary"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "is_synthetic": {
+            "type": "boolean",
+            "title": "Is Synthetic"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/IssueListItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kpis",
+          "total",
+          "page",
+          "page_size",
+          "is_synthetic",
+          "items"
+        ],
+        "title": "IssuesListResponse",
+        "description": "Paginated Issues list + KPIs."
+      },
+      "KpiSummary": {
+        "properties": {
+          "repeat_complaints_pct": {
+            "type": "number",
+            "title": "Repeat Complaints Pct"
+          },
+          "new_alerts_count": {
+            "type": "integer",
+            "title": "New Alerts Count"
+          },
+          "actions_in_progress_count": {
+            "type": "integer",
+            "title": "Actions In Progress Count"
+          },
+          "suggestions_accepted_pct": {
+            "type": "number",
+            "title": "Suggestions Accepted Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "repeat_complaints_pct",
+          "new_alerts_count",
+          "actions_in_progress_count",
+          "suggestions_accepted_pct"
+        ],
+        "title": "KpiSummary",
+        "description": "Top-level 4 plain-language KPIs on the Issues screen."
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 2,
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 4,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "description": "Credentials for local authentication."
+      },
+      "UserInfoResponse": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "viewer",
+              "dept_officer",
+              "admin"
+            ],
+            "title": "Role"
+          },
+          "department": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department"
+          },
+          "csrf_token": {
+            "type": "string",
+            "title": "Csrf Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id",
+          "username",
+          "role",
+          "department",
+          "csrf_token"
+        ],
+        "title": "UserInfoResponse",
+        "description": "Authenticated user profile."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

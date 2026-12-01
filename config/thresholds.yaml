@@ -1,0 +1,43 @@
+# Operational thresholds (tunable via human-approved `make tune` diff).
+version: 1
+privacy:
+  k_anonymity_min_count: 5
+
+layer1:
+  repeat_window_days: 45
+  repeat_after_closure_days: 30
+  generic_closure_phrases:
+    - "resolved"
+    - "done"
+    - "closed"
+    - "action taken"
+    - "निराकरण किया गया"
+    - "कार्रवाई पूर्ण"
+    - "समाधान हो गया"
+    - "बंद"
+  semantic_mismatch_cosine_threshold: 0.22
+
+layer2:
+  rolling_window_days: 90
+  near_duplicate_cosine_threshold: 0.90
+  minhash_num_perm: 64
+  minhash_jaccard_threshold: 0.75
+  umap_n_neighbors: 15
+  umap_n_components: 5
+  hdbscan_min_cluster_size: 12
+  centroid_match_cosine_threshold: 0.82
+
+layer3:
+  min_hypothesis_score: 0.35
+
+alerts:
+  min_weekly_count: 5
+  poisson_p_value_threshold: 0.01
+  ewma_lambda: 0.3
+  cusum_k: 0.5
+  cusum_h: 4.0
+
+impact:
+  min_pre_weeks: 4
+  min_post_weeks: 3
+  min_total_complaints: 20

@@ -1,0 +1,18 @@
+# Regex rules for extracting structured asset / service references (Layer 1).
+version: 1
+patterns:
+  hand_pump_id:
+    department: Public Health Engineering
+    regex: '(?i)(?:hand[- ]?pump|hp|हैंडपंप|हैण्डपम्प)\s*(?:no\.?|id|#|:|-)?\s*([A-Z]{2,4}[-/]?\d{2,6}|\d{3,6})'
+  water_scheme_id:
+    department: Public Health Engineering
+    regex: '(?i)(?:nal[- ]?jal|नल[- ]?जल|scheme)\s*(?:id|no\.?|code)?\s*[:#-]?\s*([A-Z0-9-]{4,14})'
+  ration_shop_code:
+    department: Food & Civil Supplies
+    regex: '(?i)(?:fps|fair\s*price\s*shop|ration\s*shop|राशन\s*दुकान|उचित\s*मूल्य)\s*(?:code|no\.?|id|#)?\s*[:#-]?\s*([A-Z]{2,4}[-/]?\d{3,8}|\d{4,8})'
+  pension_scheme_ref:
+    department: Panchayat & Rural Development
+    regex: '(?i)(?:samagra|समग्र|pension|पेंशन|sssm)\s*(?:id|no\.?|code)?\s*[:#-]?\s*([A-Z0-9-]{5,12})'
+  panchayat_work_id:
+    department: Panchayat & Rural Development
+    regex: '(?i)(?:mgnrega|मनरेगा|work\s*id|कार्य\s*कोड)\s*[:#-]?\s*([A-Z0-9/-]{5,16})'

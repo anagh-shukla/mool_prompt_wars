@@ -1,0 +1,78 @@
+# Root-cause taxonomy & transparent scoring rules (Layer 3).
+version: 1
+root_causes:
+  asset_infrastructure_failure:
+    label_en: "Repeated asset or infrastructure failure at location"
+    label_hi: "स्थान विशेष पर संपत्ति या बुनियादी ढांचे की बार-बार खराबी"
+    weights:
+      same_asset_repeat_rate: 0.45
+      reopen_rate: 0.25
+      geographic_concentration: 0.30
+    confirm_data:
+      - "Field inspection log and repair history for the referenced asset ID"
+      - "Parts replacement or borewell/pump maintenance records"
+
+  supply_stock_gap:
+    label_en: "Supply chain or stock shortage at distribution point"
+    label_hi: "वितरण केंद्र पर आपूर्ति या स्टॉक की कमी"
+    weights:
+      supply_keyword_ratio: 0.40
+      district_unit_concentration: 0.35
+      repeat_within_window_rate: 0.25
+    confirm_data:
+      - "Monthly stock allocation vs. PoS disbursement register"
+      - "Godown dispatch timestamps for the affected block/district"
+
+  process_sla_delay:
+    label_en: "Process bottleneck or SLA verification delay"
+    label_hi: "प्रक्रियात्मक बाधा या समय-सीमा (SLA) में देरी"
+    weights:
+      sla_breach_rate: 0.50
+      delay_keyword_ratio: 0.25
+      single_dept_concentration: 0.25
+    confirm_data:
+      - "Stage-wise file movement timestamps (verification vs. sanction)"
+      - "Pending queue age distribution at block/district approval desk"
+
+  closure_without_resolution:
+    label_en: "Premature closure without actual field resolution"
+    label_hi: "बिना वास्तविक समाधान के शिकायत बंद करना"
+    weights:
+      repeat_after_closure_rate: 0.40
+      generic_closure_rate: 0.35
+      closure_semantic_mismatch: 0.25
+    confirm_data:
+      - "Callback verification audit on closed complaints in this unit"
+      - "Before/after field photos or beneficiary acknowledgement logs"
+
+  eligibility_information_gap:
+    label_en: "Citizen eligibility or documentation information gap"
+    label_hi: "पात्रता या दस्तावेज़ जानकारी का अभाव"
+    weights:
+      eligibility_keyword_ratio: 0.50
+      rejection_closure_rate: 0.30
+      repeat_within_window_rate: 0.20
+    confirm_data:
+      - "Sample of rejected applications and missing document reason codes"
+      - "Gram Sabha / camp awareness schedule in affected blocks"
+
+  systemic_portal_issue:
+    label_en: "Systemic portal, server, or payment-gateway outage"
+    label_hi: "पोर्टल, सर्वर या भुगतान प्रणाली में व्यापक तकनीकी समस्या"
+    weights:
+      multi_district_spread: 0.50
+      portal_keyword_ratio: 0.30
+      spike_z_score: 0.20
+    confirm_data:
+      - "NIC / state portal uptime logs and e-KYC API error rates"
+      - "Cross-district ticket timestamps matching the spike window"
+
+  routing_jurisdiction_error:
+    label_en: "Misrouted complaint or jurisdiction boundary mismatch"
+    label_hi: "गलत विभाग या क्षेत्राधिकार में शिकायत का आवंटन"
+    weights:
+      routing_keyword_ratio: 0.45
+      reopen_rate: 0.30
+      transfer_remark_rate: 0.25
+    confirm_data:
+      - "Department transfer history and LGD code mapping for the village/ward"

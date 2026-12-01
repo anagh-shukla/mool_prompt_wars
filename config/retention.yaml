@@ -1,0 +1,10 @@
+# DPDP Act 2023 alignment: purpose limitation, data minimization, configurable retention.
+version: 1
+purpose: "Aggregate root-cause analytics to reduce repeat public grievances in Madhya Pradesh."
+pii_storage_policy: "raw_pii_never_persisted"
+complainant_token_algorithm: "hmac_sha256_salted"
+retention_days:
+  grievances_redacted: 730
+  audit_log: 1825
+  weekly_digests: 365
+  data_quality_reports: 365

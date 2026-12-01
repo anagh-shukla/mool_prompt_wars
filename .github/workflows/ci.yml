@@ -1,0 +1,97 @@
+name: MOOL CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-quality-and-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_DB: mool_test
+          POSTGRES_USER: mool_admin
+          POSTGRES_PASSWORD: test_admin_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Install Python dependencies
+        run: |
+          cd pipeline && uv sync --frozen
+          cd ../apps/api && uv sync --frozen
+      - name: Ruff lint & format
+        run: |
+          cd pipeline && uv run ruff check . && uv run ruff format --check .
+          cd ../apps/api && uv run ruff check . && uv run ruff format --check .
+      - name: Mypy strict
+        run: |
+          cd pipeline && uv run mypy --strict src
+          cd ../apps/api && uv run mypy --strict src
+      - name: Pytest & coverage (>=80%)
+        env:
+          DATABASE_URL: postgresql+psycopg://mool_admin:test_admin_password@localhost:5432/mool_test
+          MOOL_SECRET_KEY: test-secret-key-0123456789abcdef0123456789abcdef
+          MOOL_PII_SALT: test-pii-salt-0123456789abcdef
+        run: |
+          cd pipeline && uv run pytest --cov=mool_pipeline --cov-report=term-missing --cov-fail-under=80
+          cd ../apps/api && uv run pytest --cov=mool_api --cov-report=term-missing --cov-fail-under=80
+      - name: Security scans (Bandit, pip-audit, SBOM)
+        run: |
+          cd pipeline && uv run bandit -r src -ll && uv run pip-audit && uv run cyclonedx-py environment -o ../sbom-pipeline.json
+          cd ../apps/api && uv run bandit -r src -ll && uv run pip-audit && uv run cyclonedx-py environment -o ../sbom-api.json
+
+  web-quality-and-a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install web dependencies
+        run: cd apps/web && npm ci
+      - name: ESLint, Prettier & TypeScript strict
+        run: cd apps/web && npm run lint && npm run typecheck
+      - name: Vitest unit tests
+        run: cd apps/web && npm test
+      - name: npm audit
+        run: cd apps/web && npm audit --audit-level=high
+      - name: Playwright e2e & axe-core a11y
+        run: |
+          cd apps/web
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
+  repo-security-scans:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Semgrep SAST
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: p/owasp-top-ten p/python p/typescript
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: "1"
