@@ -4,7 +4,8 @@
   "services": {
     "api": {
       "root": "apps/api",
-      "framework": "fastapi"
+      "framework": "fastapi",
+      "entrypoint": "src/mool_api/main.py"
     },
     "web": {
       "root": "apps/web",
