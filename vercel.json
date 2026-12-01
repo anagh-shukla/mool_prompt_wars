@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
@@ -11,7 +12,8 @@
     },
     "pipeline": {
       "root": "pipeline",
-      "runtime": "python"
+      "runtime": "python",
+      "entrypoint": "main.py"
     }
   },
   "rewrites": [
